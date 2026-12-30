@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://2tk2sta5aywh"]
+
+[ext_resource type="Script" uid="uid://b1f2prqggkl1k" path="res://Scripts/MainLevel.gd" id="1_c77c4"]
+[ext_resource type="PackedScene" uid="uid://crejvyk8o852h" path="res://Scenes/Player.tscn" id="1_r7jfx"]
+[ext_resource type="Script" uid="uid://bfk488m5dn61j" path="res://Scripts/GameBoundary.gd" id="2_8vsrk"]
+[ext_resource type="Texture2D" uid="uid://32kxrexk1ink" path="res://Assets/empty-heart.png" id="4_0e82a"]
+[ext_resource type="Texture2D" uid="uid://dj8qr5hddnmm7" path="res://Assets/full-heart.png" id="5_s1b4b"]
+[ext_resource type="Texture2D" uid="uid://bb4eh4q8elw87" path="res://Assets/half-heart.png" id="6_snxwr"]
+[ext_resource type="Texture2D" uid="uid://r85iphitwwqx" path="res://Assets/quarter-heart.png" id="7_b2f5p"]
+[ext_resource type="AudioStream" uid="uid://mgayyung7fcs" path="res://Sounds/It&#039;s Raining Pixels.mp3" id="8_s1b4b"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dnhx3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0e82a")
+}],
+"loop": 0,
+"name": &"Empty",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_s1b4b")
+}],
+"loop": 0,
+"name": &"Full",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_snxwr")
+}],
+"loop": 0,
+"name": &"Half",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_b2f5p")
+}],
+"loop": 0,
+"name": &"Quarter",
+"speed": 5.0
+}]
+
+[node name="MainLevel" type="Node2D" unique_id=816719056]
+script = ExtResource("1_c77c4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1434788170]
+offset_right = 179.0
+offset_bottom = 321.0
+color = Color(0.77254903, 0.73333335, 0.5176471, 1)
+
+[node name="Player" parent="." unique_id=1002896339 instance=ExtResource("1_r7jfx")]
+z_index = 5
+position = Vector2(23, 274)
+scale = Vector2(2, 2)
+
+[node name="GameBoundary" type="StaticBody2D" parent="." unique_id=880687929]
+script = ExtResource("2_8vsrk")
+
+[node name="Timer" type="Timer" parent="." unique_id=611673663]
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=800769528]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1470608541]
+offset_left = 58.0
+offset_top = 28.0
+offset_right = 119.0
+offset_bottom = 51.0
+theme_override_font_sizes/font_size = 19
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Heart" type="AnimatedSprite2D" parent="." unique_id=1957072139]
+z_index = 10
+position = Vector2(162, 16)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dnhx3")
+animation = &"Full"
+autoplay = "Full"
+
+[node name="BG Music" type="AudioStreamPlayer" parent="." unique_id=1126717317]
+stream = ExtResource("8_s1b4b")
+volume_db = -3.0
+autoplay = true
+parameters/looping = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

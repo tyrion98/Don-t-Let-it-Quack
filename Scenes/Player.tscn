@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://crejvyk8o852h"]
+
+[ext_resource type="Script" uid="uid://bdol53qpifcqm" path="res://Scripts/Player.gd" id="1_kyqiw"]
+[ext_resource type="Texture2D" uid="uid://cscx8ioevc8um" path="res://Assets/DUCK-Sheet.png" id="2_kyqiw"]
+[ext_resource type="AudioStream" uid="uid://cjitcox2t13ha" path="res://107625__stintx__running03.wav" id="3_gntrk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kyqiw"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gntrk"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(0, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dewec"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(32, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ixxa"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(64, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nn08x"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(96, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_52ee3"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(128, 48, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhhdu"]
+atlas = ExtResource("2_kyqiw")
+region = Rect2(160, 48, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_megsn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kyqiw")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gntrk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dewec")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ixxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nn08x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_52ee3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhhdu")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gntrk"]
+size = Vector2(18, 11)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kyqiw"]
+radius = 11.0
+height = 32.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1002896339]
+script = ExtResource("1_kyqiw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252811747]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_megsn")
+animation = &"Walk"
+autoplay = "Idle"
+frame_progress = 0.5277068
+
+[node name="BasketCollision" type="CollisionShape2D" parent="." unique_id=1483294329]
+position = Vector2(0, -12.5)
+shape = SubResource("RectangleShape2D_gntrk")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=776359554]
+position = Vector2(0, 7)
+shape = SubResource("CapsuleShape2D_kyqiw")
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="." unique_id=1288068445]
+stream = ExtResource("3_gntrk")
+pitch_scale = 0.94
+autoplay = true

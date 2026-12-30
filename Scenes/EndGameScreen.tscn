@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://c1h3wqaorbnqv"]
+
+[ext_resource type="Script" uid="uid://3ekrnda6sqwn" path="res://Scripts/EndGameScreen.gd" id="1_h4hbs"]
+[ext_resource type="Texture2D" uid="uid://c530u07ahyso8" path="res://Assets/quit-button.png" id="2_acppp"]
+[ext_resource type="Texture2D" uid="uid://di1g0nxngnacv" path="res://Assets/lose-screen.png" id="2_d5mxn"]
+[ext_resource type="Texture2D" uid="uid://tlon1mprpbqs" path="res://Assets/replay-button.png" id="3_w3iu4"]
+[ext_resource type="AudioStream" uid="uid://uj5yiep87ise" path="res://Sounds/73750__timbre__remix-of-benboncan__sad_trombone_more_wah_brightde-clicked.wav" id="5_w3iu4"]
+
+[node name="EndGameScreen" type="Control" unique_id=1517642572]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_h4hbs")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=391555964]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_d5mxn")
+
+[node name="End Title" type="Label" parent="." unique_id=628210840]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.5
+offset_top = -101.0
+offset_right = 35.5
+offset_bottom = -78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.85490197, 0.35686275, 1)
+text = "You Lost!"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="ReturnToGameButton" type="Button" parent="." unique_id=1186457719]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -24.0
+offset_right = 53.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("3_w3iu4")
+flat = true
+
+[node name="QuitGameButton" type="Button" parent="." unique_id=241426582]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.5
+offset_top = 17.0
+offset_right = 53.5
+offset_bottom = 54.0
+grow_horizontal = 2
+grow_vertical = 2
+icon = ExtResource("2_acppp")
+flat = true
+
+[node name="FinalScoreLabel" type="Label" parent="." unique_id=441346903]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -26.0
+offset_top = -73.0
+offset_right = 26.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score: 0"
+horizontal_alignment = 1
+resize_font_to_fit = true
+
+[node name="BG" type="AudioStreamPlayer2D" parent="." unique_id=1646040798]
+stream = ExtResource("5_w3iu4")
+autoplay = true
+
+[connection signal="pressed" from="ReturnToGameButton" to="." method="_on_return_to_game_button_pressed"]
+[connection signal="pressed" from="QuitGameButton" to="." method="_on_quit_game_button_pressed"]
